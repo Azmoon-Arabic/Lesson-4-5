@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>آزمون آنلاین پایه هشتم - دروس ۴ و ۵</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --glow-green: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #17153b 50%, #2e236c 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
+            padding: 30px 24px;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .error-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .hidden { display: none !important; }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eef2ff;
+            color: var(--primary);
+            border: 2px solid #c7d2fe;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            direction: ltr;
+            transition: all 0.3s;
+        }
+
+        .timer-badge.warning {
+            background: #fef2f2;
+            color: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 5%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .lesson-tag {
+            font-size: 0.78rem;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .type-tag {
+            font-size: 0.76rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.75;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-item {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: #fff;
+            line-height: 1.55;
+        }
+
+        .option-item:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-circle {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* کارت‌های گرافیکی صحیح / غلط */
+        .tf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .tf-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 22px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        .tf-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tf-card.true-card:hover,
+        .tf-card.true-card.selected {
+            border-color: #16a34a;
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.35);
+        }
+
+        .tf-card.false-card:hover,
+        .tf-card.false-card.selected {
+            border-color: #dc2626;
+            background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.3);
+        }
+
+        .tf-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            transition: transform 0.25s ease;
+        }
+
+        .true-card .tf-icon {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #86efac;
+        }
+
+        .false-card .tf-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 2px solid #fca5a5;
+        }
+
+        .tf-card.selected .tf-icon {
+            transform: scale(1.1);
+        }
+
+        .true-card.selected .tf-icon {
+            background: #16a34a;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+        }
+
+        .false-card.selected .tf-icon {
+            background: #dc2626;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+        }
+
+        .tf-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* بوم درگ و دراپ + خط نورانی سبز رنگ */
+        .match-stage {
+            position: relative;
+            background: linear-gradient(135deg, #0b1120 0%, #131c31 100%);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.06);
+        }
+
+        .match-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .match-board {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 76px 1fr;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .match-col-header {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-bottom: 4px;
+        }
+
+        .match-svg-layer {
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .match-svg-layer svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .glow-line {
+            stroke: #22c55e;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            fill: none;
+            filter: drop-shadow(0 0 6px #22c55e) drop-shadow(0 0 12px rgba(34, 197, 94, 0.8));
+            animation: dashFlow 1.6s linear infinite;
+            stroke-dasharray: 9 5;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -28; }
+        }
+
+        .match-node {
+            position: relative;
+            background: rgba(30, 41, 59, 0.92);
+            color: #f1f5f9;
+            border: 1.5px solid #334155;
+            border-radius: 13px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.5;
+            cursor: grab;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .match-node:active {
+            cursor: grabbing;
+        }
+
+        .match-node.left-node:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+        }
+
+        .match-node.right-node {
+            cursor: pointer;
+        }
+
+        .match-node.right-node.drag-over {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.65);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+            transform: scale(1.02);
+        }
+
+        .match-node.picked {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+            background: rgba(14, 116, 144, 0.35);
+        }
+
+        .match-node.connected {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.42);
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.32);
+        }
+
+        .port-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #64748b;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .match-node.connected .port-dot {
+            background: #4ade80;
+            box-shadow: 0 0 8px #22c55e, 0 0 14px #22c55e;
+        }
+
+        .match-status-bar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .clear-link-btn {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-link-btn:hover {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        /* کارنامه و خلاصه نتایج */
+        .student-profile-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: right;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .profile-item strong {
+            color: #0f172a;
+        }
+
+        .score-circle {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .score-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.88rem;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 13px 8px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .sync-status {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .sync-loading { background: #fef3c7; color: #92400e; }
+        .sync-success { background: #d1fae5; color: #065f46; }
+        .sync-error { background: #fee2e2; color: #991b1b; }
+
+        .summary-title {
+            text-align: right;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .review-section {
+            max-height: 320px;
+            overflow-y: auto;
+            border-top: 2px solid #f1f5f9;
+            padding-top: 14px;
+            text-align: right;
+        }
+
+        .review-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            border-right: 4px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .review-item.correct { border-right-color: var(--success); background: #f0fdf4; }
+        .review-item.wrong { border-right-color: var(--danger); background: #fef2f2; }
+
+        .credit-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .student-profile-card,
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-board {
+                grid-template-columns: 1fr 48px 1fr;
+            }
+            .match-node {
+                font-size: 0.78rem;
+                padding: 9px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- بخش ۱: فرم ورود اختصاصی با کد دانش‌آموزی -->
+    <div id="login-screen">
+        <span class="header-badge">پایه هشتم • مدرسه شهید چمران بوکان</span>
+        <h1>آزمون آنلاین دروس ۴ و ۵</h1>
+        <p class="subtitle">
+            ضمیمه پیام‌های آسمان (خلفای راشدین) • ورود تنها با <strong>کد دانش‌آموزی</strong> مجاز است.
+        </p>
+
+        <div class="rules-box">
+            <strong>قوانین و ساختار آزمون:</strong><br>
+            • انتخاب <strong>۲۰ سوال تصادفی</strong> برای هر دانش‌آموز از مخزن <strong>۶۰ سوال</strong> (چهارگزینه‌ای، وصل کردنی با درگ و دراپ و خط نورانی سبز، و صحیح/غلط).<br>
+            • هر دانش‌آموز حداکثر <strong>۲ بار</strong> فرصت شرکت در آزمون را دارد.<br>
+            • زمان هر سوال: دقیقاً <strong>۱ دقیقه (۶۰ ثانیه)</strong> است؛ در صورت اتمام زمان بدون پاسخ، نمره آن سوال صفر شده و سوال بعدی نمایش داده می‌شود.
+        </div>
+
+        <div id="login-error" class="error-alert"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="studentCode">کد دانش‌آموزی اختصاصی:</label>
+                <input type="text" id="studentCode" class="form-control" placeholder="کد دانش‌آموزی خود را وارد کنید" inputmode="numeric" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span>تایید کد و شروع / ادامه آزمون</span>
+                <span>⬅</span>
+            </button>
+        </form>
+        <div class="credit-footer">دبیر: اسماعیل قاضی نیا</div>
+    </div>
+
+    <!-- بخش ۲: صفحه نمایش سوالات -->
+    <div id="quiz-screen" class="hidden">
+        <div class="quiz-top-bar">
+            <span id="student-badge">دانش‌آموز: ---</span>
+            <span id="question-counter">سوال ۱ از ۲۰</span>
+            <div class="timer-badge" id="timer-badge">
+                <span>⏱</span>
+                <span id="timer-display">01:00</span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="badges-row">
+                <span class="lesson-tag" id="lesson-tag">درس ۴</span>
+                <span class="type-tag" id="type-tag">چهارگزینه‌ای</span>
+            </div>
+            <div class="question-text" id="question-text">متن سوال...</div>
+        </div>
+
+        <!-- بوم وصل کردنی با درگ و دراپ و خط نورانی سبز -->
+        <div id="match-stage" class="match-stage hidden">
+            <div class="match-hint">
+                موارد ستون اول را بکشید و روی ستون دوم رها کنید (یا روی دو مورد کلیک/لمس کنید) تا با خط نورانی سبز وصل شوند.
+            </div>
+            <div class="match-board" id="match-board">
+                <div class="match-col" id="match-left-col"></div>
+                <div class="match-svg-layer" id="match-svg-layer">
+                    <svg id="match-svg"></svg>
+                </div>
+                <div class="match-col" id="match-right-col"></div>
+            </div>
+            <div class="match-status-bar">
+                <span id="match-counter">اتصال‌ها: ۰ از ۴</span>
+                <button type="button" class="clear-link-btn" id="clear-match-btn">پاک کردن اتصال‌ها</button>
+            </div>
+        </div>
+
+        <!-- کارت‌های گرافیکی صحیح / غلط -->
+        <div id="tf-container" class="tf-grid hidden"></div>
+
+        <!-- گزینه‌های چهارگزینه‌ای -->
+        <div class="options-list" id="options-container"></div>
+
+        <button type="button" id="next-btn" class="btn btn-primary">ثبت پاسخ و سوال بعدی ⬅</button>
+    </div>
+
+    <!-- بخش ۳: کارنامه، مشخصات، خلاصه سوالات و ثبت نهایی -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <span class="header-badge">کارنامه و خلاصه آزمون</span>
+        <h1>نتایج آزمون ثبت شد</h1>
+        <p class="subtitle">مشخصات شما، نمره نهایی و خلاصه وضعیت سوالات در ادامه قابل مشاهده است.</p>
+
+        <div class="student-profile-card">
+            <div class="profile-item">نام و نام خانوادگی: <strong id="res-name">---</strong></div>
+            <div class="profile-item">کد دانش‌آموزی: <strong id="res-code">---</strong></div>
+            <div class="profile-item">نام پدر: <strong id="res-father">---</strong></div>
+            <div class="profile-item">نوبت شرکت در آزمون: <strong id="res-attempt">---</strong></div>
+        </div>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-total">از ۲۰ نمره</span>
+        </div>
+
+        <div id="sync-status" class="sync-status sync-loading">
+            ⏳ در حال ارسال نتایج به گوگل شیت...
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--success);" id="stat-correct">0</div>
+                <div class="stat-label">پاسخ صحیح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--danger);" id="stat-wrong">0</div>
+                <div class="stat-label">پاسخ غلط</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--warning);" id="stat-unanswered">0</div>
+                <div class="stat-label">صفر / بی‌پاسخ</div>
+            </div>
+        </div>
+
+        <div class="summary-title">خلاصه ۲۰ سوال آزمون:</div>
+        <div class="review-section" id="review-container"></div>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const EXAM_SESSION_KEY = "active_exam_session_8th_d45_v4";
+    const MAX_ATTEMPTS = 2;
+
+    const authorizedStudents = {
+        "2920889990": { name: "احمدی اقدم شایان", father: "خسرو" },
+        "2920906208": { name: "اسماعیل زاده آریان", father: "بهنام" },
+        "2920898213": { name: "امامی سروش", father: "شمس الدین" },
+        "2920896814": { name: "بیرونی سهیل", father: "سوران" },
+        "2920888935": { name: "پرورش مانی", father: "کمال" },
+        "2920906119": { name: "پورسلطان قازانلو دیار", father: "اسماعیل" },
+        "2920869434": { name: "پیروت پور ماهان", father: "امیر" },
+        "6390128851": { name: "توکلی شایان", father: "حامد" },
+        "2920908601": { name: "جهان دیده شایان", father: "ایوب" },
+        "2920902407": { name: "خبیره محمد", father: "لقمان" },
+        "2920889028": { name: "رادمان آمیار", father: "اسد" },
+        "2920897004": { name: "رحمن نژاد متین", father: "رحیم" },
+        "2920907336": { name: "زبردست کاروان", father: "محسن" },
+        "6390129912": { name: "زمانی ماهان", father: "آزاد" },
+        "2920892754": { name: "سلیمانی شاهین", father: "بهاءالدین" },
+        "2920906275": { name: "سوسنی اهورا", father: "یونس" },
+        "2920888110": { name: "شهرویرانی ماردین", father: "شورش" },
+        "2920875507": { name: "شیخ شرفی آکام", father: "احمد" },
+        "2920879529": { name: "عزیزی علی رضا", father: "طها" },
+        "2920881310": { name: "علی پور سارو", father: "سلیمان" },
+        "2920907271": { name: "فتاحی مادیار", father: "حامد" },
+        "2920882961": { name: "قادرپناه بردیا", father: "جلال" },
+        "2920902326": { name: "قاسمی محمد", father: "فرزاد" },
+        "2920882211": { name: "مجاور محمد", father: "طاهر" },
+        "2920872362": { name: "مرادیان محمد", father: "آوات" },
+        "2920898590": { name: "مصطفی مامش محمد", father: "صابر" },
+        "3751033130": { name: "مهربان آرتین", father: "ابراهیم" },
+        "2920880268": { name: "یارمحمدی دیار", father: "سلیمان" },
+        "2929786922": { name: "سمکو قاضی نیا", father: "اسماعیل" }
+    };
+
+    function normalizeDigits(str) {
+        const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+        const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+        return str.trim()
+            .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+            .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+    }
+
+    function getAttemptsKey(code) {
+        return "exam_attempts_8th_d45_" + code;
+    }
+
+    function getStudentAttempts(code) {
+        return Number(localStorage.getItem(getAttemptsKey(code)) || "0");
+    }
+
+    const questionBank = [
+        // --- ۴۰ سوال چهارگزینه‌ای از دروس ۴ و ۵ ---
+        { id: 1, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "حاکمانی که بر اساس رأی شورای مسلمانان انتخاب شدند و حکومت آنان «خلافت راشده» نام گرفت، چند نفر بودند؟", options: ["چهار نفر", "پنج نفر", "شش نفر", "سه نفر"], answer: 1 },
+        { id: 2, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "پس از رحلت رسول خدا (ص)، مسلمانان برای حل بحران بزرگ دوری از پیشوای خود و جلوگیری از بی‌رهبری به چه راهکاری روی آوردند؟", options: ["انتخاب موروثی حاکم", "رأی عمومی و شورا", "قرعه‌کشی میان قبایل", "واگذاری حکومت به فرماندهان سپاه"], answer: 1 },
+        { id: 3, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "کدام‌یک از گزینه‌های زیر از مهم‌ترین دلایل انتخاب حضرت ابوبکر صدیق (رض) به عنوان اولین خلیفه راشد نبود؟", options: ["دوستی دیرینه با پیامبر پیش و پس از اسلام", "پیشتاز بودن در ایمان و اسلام", "داشتن بیشترین جمعیت قبیله در مکه", "اعتماد کامل رسول الله (ص) و همراهی در سفر هجرت"], answer: 2 },
+        { id: 4, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "در حج سال نهم هجری که پیامبر (ص) مشغول پذیرایی از نمایندگان قبایل بود، چه کسی را به جای خود سرپرست حجاج بیت‌الله نمود؟", options: ["حضرت عمر فاروق (رض)", "حضرت ابوبکر صدیق (رض)", "حضرت عثمان ذوالنورین (رض)", "حضرت معاذ بن جبل (رض)"], answer: 1 },
+        { id: 5, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "نام اصلی حضرت ابوبکر صدیق (رض) و کنیه پدر ایشان به ترتیب کدام است؟", options: ["عبدالله - ابوقحافه", "عبدالرحمن - ابوحفص", "عبدالله - ابوطالب", "عثمان - ابوقحافه"], answer: 0 },
+        { id: 6, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "نسب حضرت ابوبکر صدیق (رض) در چندمین جد به نسب رسول الله (ص) می‌پیوندد؟", options: ["جد سوم", "جد پنجم", "جد هفتم", "جد نهم"], answer: 2 },
+        { id: 7, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "علت اینکه حضرت ابوبکر (رض) را پیش از اسلام «عالم قریش» می‌دانستند چه بود؟", options: ["به دلیل سفرهای تجاری فراوان به شام", "چون نسب و اخبار قبایل عرب را خوب می‌دانست", "چون شاعر برجسته مکه بود", "به دلیل داوری میان قبایل عرب"], answer: 1 },
+        { id: 8, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "کدام عمل زشت دوره جاهلیت را حضرت ابوبکر (رض) حتی پیش از اسلام به خاطر درک صحیح از ارزش انسان بر خود حرام کرده بود؟", options: ["تجارت با مشرکان", "نوشیدن شراب", "سفر به خارج از مکه", "شرکت در پیمان‌های قبیله‌ای"], answer: 1 },
+        { id: 9, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "مدت خلافت امیرالمؤمنین ابوبکر صدیق (رض) چقدر بود؟", options: ["دو سال و سه ماه و یازده روز", "چهار سال و نه ماه", "ده سال و شش ماه و هجده روز", "یازده سال و یازده ماه"], answer: 0 },
+        { id: 10, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "پس از شهادت ۷۰ تن از حافظان قرآن در کدام جنگ، حضرت ابوبکر (رض) با مشورت صحابه دستور جمع‌آوری قرآن به صورت کتاب را صادر کرد؟", options: ["جنگ بدر", "جنگ خندق", "جنگ یمامه", "جنگ تبوک"], answer: 2 },
+        { id: 11, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "علاوه بر جمع‌آوری قرآن، کدام اقدام زیر از کارهای مهم دوره خلافت ابوبکر صدیق (رض) محسوب می‌شود؟", options: ["تأسیس نیروی انتظامی و گمرک", "برخورد با پیامبران دروغین و مانعان زکات", "تعیین هجرت به عنوان مبدأ تاریخ", "تأسیس ناوگان دریایی اسلام"], answer: 1 },
+        { id: 12, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "کنیه و لقب مشهور امیرالمؤمنین عمر بن خطاب (رض) کدام است؟", options: ["ابوقحافه - صدیق", "ابوحفص - فاروق", "ابومحمد - مجتبی", "ابوتراب - مرتضی"], answer: 1 },
+        { id: 13, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "حضرت عمر بن خطاب (رض) در چه سالی ایمان آورد و ایمان او چه تأثیری داشت؟", options: ["سال پنجم پیش از هجرت - موجب تقویت جمع اندک مسلمانان شد", "سال اول بعثت - موجب هجرت به حبشه شد", "سال دوم هجری - موجب فتح مکه شد", "سال نهم هجری - موجب گسترش اسلام در شام شد"], answer: 0 },
+        { id: 14, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "لقب «امیرالمؤمنین» نخستین بار پس از خلیفه شدن به کدام خلیفه داده شد؟", options: ["حضرت ابوبکر (رض)", "حضرت عمر بن خطاب (رض)", "حضرت عثمان بن عفان (رض)", "حضرت حسن بن علی (رض)"], answer: 1 },
+        { id: 15, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "در دوره خلافت حضرت عمر فاروق (رض)، قلمرو پهناور حکومت اسلامی به چند ایالت تقسیم شد؟", options: ["۱۲ ایالت", "۱۸ ایالت", "۲۳ ایالت", "۳۰ ایالت"], answer: 2 },
+        { id: 16, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "تعیین هجرت پیامبر (ص) به عنوان مبدأ تاریخ اسلامی در دوره خلافت عمر فاروق (رض) به پیشنهاد چه کسی تصویب شد؟", options: ["امیرالمؤمنین علی (رض)", "حضرت عثمان (رض)", "عبدالله بن مسعود (رض)", "معاذ بن جبل (رض)"], answer: 0 },
+        { id: 17, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "کدام نهادهای اداری و امنیتی در دوره خلافت حضرت عمر بن خطاب (رض) تأسیس شدند؟", options: ["ناوگان دریایی و دارالترجمه", "نیروی انتظامی (پلیس)، سازمان گمرک و اداره دبیرخانه", "بیت‌الحکمه و دیوان مظالم", "شوراهای محلی و کارگاه‌های نسخه‌برداری"], answer: 1 },
+        { id: 18, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "حضرت عمر بن خطاب (رض) در چه تاریخی مجروح شد و به شهادت رسید؟", options: ["۱۸ ذی‌حجه سال ۳۵ هجری", "۱۷ رمضان سال ۴۰ هجری", "۲۶ ذی‌حجه سال ۲۳ هجری", "۱۳ جمادی‌الثانی سال ۱۳ هجری"], answer: 2 },
+        { id: 19, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "مدت خلافت امیرالمؤمنین عمر فاروق (رض) چقدر بود؟", options: ["دو سال و سه ماه", "ده سال و شش ماه و هجده روز", "یازده سال و یازده ماه", "چهار سال و نه ماه"], answer: 1 },
+        { id: 20, type: "mcq", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "در اصطلاح تاریخ اسلام، به کدام دو خلیفه راشد «شیخین» گفته می‌شود؟", options: ["حضرت عثمان و حضرت علی (رض)", "حضرت ابوبکر و حضرت عمر (رض)", "حضرت علی و حضرت حسن (رض)", "حضرت عمر و حضرت عثمان (رض)"], answer: 1 },
+        { id: 21, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "علت ملقب شدن حضرت عثمان بن عفان (رض) به «ذوالنورین» چه بود؟", options: ["بخشش اموال فراوان در دو جنگ بزرگ", "ازدواج با دو دختر پیامبر (رقیه و ام‌کلثوم)", "تکثیر قرآن در دو نسخه اصلی", "توسعه مسجد نبوی در دو مرحله"], answer: 1 },
+        { id: 22, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "حضرت عثمان ذوالنورین (رض) در میان ویژگی‌های اخلاقی به کدام دو صفت مشهورتر بود و پیامبر (ص) بارها او را برای آن ستود؟", options: ["شجاعت و صراحت", "حیا و سخاوت", "سخنوری و زهد", "قضاوت و بردباری"], answer: 1 },
+        { id: 23, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "چاه آب شیرین «رومه» در مدینه را چه کسی و به چه مبلغی خرید و وقف مسلمانان کرد؟", options: ["حضرت ابوبکر - ده هزار درهم", "حضرت عثمان - بیست هزار درهم", "حضرت عمر - پانزده هزار درهم", "حضرت حسن - سی هزار درهم"], answer: 1 },
+        { id: 24, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "مهم‌ترین اقدام قرآنی امیرالمؤمنین عثمان بن عفان (رض) در دوره خلافت چه بود؟", options: ["جمع‌آوری اولیه آیات پراکنده", "تکثیر، نسخه‌برداری و پخش قرآن در سرزمین‌های اسلامی", "ترجمه قرآن به زبان‌های غیرعربی", "تنظیم ترتیب نزول سوره‌ها"], answer: 1 },
+        { id: 25, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "کدام‌یک از موارد زیر از اقدامات عمرانی و نظامی دوره خلافت حضرت عثمان (رض) است؟", options: ["تأسیس اداره دبیرخانه و پلیس", "تشکیل ناوگان دریایی و بازسازی و توسعه گسترده مسجد نبوی", "تقسیم قلمرو اسلامی به ۲۳ ایالت", "ساخت نخستین مسجد در مدینه"], answer: 1 },
+        { id: 26, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "حضرت عثمان ذوالنورین (رض) در چه سن و تاریخی به شهادت رسید؟", options: ["۶۳ سالگی - ۲۶ ذی‌حجه سال ۲۳ هجری", "۸۲ سالگی - ۱۸ ذی‌حجه سال ۳۵ هجری", "۶۳ سالگی - ۱۷ رمضان سال ۴۰ هجری", "۴۷ سالگی - سال ۵۰ هجری"], answer: 1 },
+        { id: 27, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "حضرت علی (رض) در چند سالگی به خانه پیامبر (ص) رفت و این امر چه اثری بر شخصیت او داشت؟", options: ["شش سالگی - از افکار و رسوم جاهلی و بت‌پرستی دور ماند", "ده سالگی - فن تجارت را آموخت", "دوازده سالگی - حافظ کل قرآن شد", "چهار سالگی - به مدینه هجرت کرد"], answer: 0 },
+        { id: 28, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "در برنامه «اخاء» (پیمان برادری میان مهاجر و انصار) در مدینه، پیامبر (ص) چه کسی را به برادری خود برگزید؟", options: ["حضرت ابوبکر (رض)", "حضرت عمر (رض)", "حضرت علی (رض)", "حضرت عثمان (رض)"], answer: 2 },
+        { id: 29, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "پهلوان نامی مشرکان عرب که در جنگ خندق به دست امیرالمؤمنین علی (رض) از پای درآمد چه نام داشت؟", options: ["ابوجهل", "ابن عبدود", "عتبة بن ربیعه", "مسیلمه کذاب"], answer: 1 },
+        { id: 30, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "سخن «اگر آنها گریختند، فراریان و زخمی‌هایشان را نکشید و آبرویشان را لکه‌دار ننمایید» بیانگر کدام ویژگی حضرت علی (رض) در جنگ‌هاست؟", options: ["تدبیر نظامی", "مروت و جوانمردی", "تواضع در لباس", "دقت در بیت‌المال"], answer: 1 },
+        { id: 31, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "مأموریت مهمی که در جریان اعلام قطع رابطه با مشرکان به عهده حضرت علی (رض) گذاشته شد چه بود؟", options: ["سرپرستی حجاج بیت‌الله", "ابلاغ و اعلان برائت و قطع رابطه با مشرکان", "فرماندهی سپاه تبوک", "جمع‌آوری زکات قبایل"], answer: 1 },
+        { id: 32, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین علی (رض) در چه تاریخی و پس از چه مدت خلافت به شهادت رسید؟", options: ["۱۹ ذی‌حجه سال ۳۵ هجری - پس از ۱۰ سال خلافت", "۱۷ رمضان سال ۴۰ هجری (و شهادت پس از دو روز) - پس از ۴ سال و ۹ ماه خلافت", "۱۸ ذی‌حجه سال ۳۵ هجری - پس از ۱۱ سال خلافت", "۱۵ رمضان سال ۵۰ هجری - پس از ۶ ماه خلافت"], answer: 1 },
+        { id: 33, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "علت شرکت نکردن امیرالمؤمنین حسن مجتبی (رض) در غزوات رسول الله (ص) چه بود؟", options: ["ماموریت تبلیغی در یمن", "کم بودن سن ایشان (هنگام وفات پیامبر هفت سال داشتند)", "بیماری شدید در مدینه", "مراقبت از مسجد نبوی"], answer: 1 },
+        { id: 34, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین حسن بن علی (رض) در چه زمانی متولد شد و کنیه و لقب ایشان چیست؟", options: ["نیمه رمضان سال سوم هجری - کنیه: ابومحمد، لقب: مجتبی", "سال پنجم بعثت - کنیه: ابوالحسن، لقب: مرتضی", "سال اول هجری - کنیه: ابوعبدالله، لقب: سبط", "نیمه شعبان سال چهارم هجری - کنیه: ابوحفص، لقب: صدیق"], answer: 0 },
+        { id: 35, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "از نظر شکل و قیافه، چه کسی شبیه‌ترین فرد به رسول الله (ص) بود؟", options: ["حضرت عثمان (رض)", "امیرالمؤمنین حسن مجتبی (رض)", "حضرت عمر (رض)", "عبدالله بن عباس (رض)"], answer: 1 },
+        { id: 36, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین حسن مجتبی (رض) چند بار دارایی خود را در راه خدا انفاق کرد و چند بار پیاده به حج رفت؟", options: ["دو بار انفاق - بیست بار حج پیاده", "سه بار انفاق - بیست و پنج بار حج پیاده", "پنج بار انفاق - ده بار حج پیاده", "چهار بار انفاق - پانزده بار حج پیاده"], answer: 1 },
+        { id: 37, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "در داستان باغ مدینه، امیرالمؤمنین حسن مجتبی (رض) با غلام حبشی که نان خود را با سگش تقسیم می‌کرد چگونه رفتار کرد؟", options: ["مقداری پول به او داد تا غذای بیشتری بخرد", "هم غلام و هم باغ را خرید، غلام را آزاد کرد و باغ را به او بخشید", "او را به عنوان نگهبان باغ خود استخدام کرد", "صاحب باغ را برای افزایش سهمیه غذای غلام نصیحت کرد"], answer: 1 },
+        { id: 38, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین حسن مجتبی (رض) در چه سالی، به چه علت از دنیا رفت و در کجا دفن گردید؟", options: ["سال ۴۰ هجری - در کوفه", "سال ۵۰ هجری - در اثر زهر سم - در قبرستان بقیع", "سال ۳۵ هجری - در مدینه", "سال ۵۵ هجری - در مکه"], answer: 1 },
+        { id: 39, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "چرا به حضرت عثمان بن عفان و حضرت علی بن ابی‌طالب (رضی الله عنهما) «صهرین» می‌گویند؟", options: ["چون هر دو از ثروتمندان بزرگ مکه بودند", "چون هر دو داماد رسول خدا (ص) بودند", "چون هر دو در یک سال به خلافت رسیدند", "چون هر دو از کاتبان اول وحی بودند"], answer: 1 },
+        { id: 40, type: "mcq", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "کدام گزینه از وجوه مشترک همه خلفای راشدین است؟", options: ["همگی پیش از بعثت مسلمان شدند", "پیروی از قرآن و سنت پیامبر (ص)، ساده‌زیستی، عدالت‌خواهی و انتخاب از طریق شورا و بیعت مردم", "همگی بیش از ده سال خلافت کردند", "همگی در یک شهر به شهادت رسیدند"], answer: 1 },
+
+        // --- ۸ سوال وصل کردنی با قابلیت درگ و دراپ و خط نورانی سبز ---
+        {
+            id: 41,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "نام خلیفه (ستون اول) را به لقب او (ستون دوم) با خط نورانی سبز وصل کنید:",
+            leftTitle: "نام خلیفه",
+            rightTitle: "لقب",
+            leftItems: ["ابوبکر (رض)", "عمر بن خطاب (رض)", "عثمان بن عفان (رض)", "حسن بن علی (رض)"],
+            rightItems: ["مجتبی", "فاروق", "صدیق", "ذوالنورین"],
+            correctMap: { 0: 2, 1: 1, 2: 3, 3: 0 },
+            answerSummary: "ابوبکر←صدیق | عمر←فاروق | عثمان←ذوالنورین | حسن←مجتبی"
+        },
+        {
+            id: 42,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "نام خلیفه (ستون اول) را به مدت خلافت او به سال (ستون دوم) وصل کنید:",
+            leftTitle: "نام خلیفه",
+            rightTitle: "مدت خلافت به سال",
+            leftItems: ["ابوبکر صدیق (رض)", "عمر فاروق (رض)", "عثمان ذوالنورین (رض)", "علی مرتضی (رض)"],
+            rightItems: ["حدود ۱۲ سال (۱۱ سال و ۱۱ ماه و ۱۲ روز)", "حدود ۲ سال (۲ سال و ۳ ماه و ۱۱ روز)", "حدود ۵ سال (۴ سال و ۹ ماه)", "حدود ۱۰.۵ سال (۱۰ سال و ۶ ماه و ۱۸ روز)"],
+            correctMap: { 0: 1, 1: 3, 2: 0, 3: 2 },
+            answerSummary: "ابوبکر←حدود ۲ سال | عمر←حدود ۱۰.۵ سال | عثمان←حدود ۱۲ سال | علی←حدود ۵ سال"
+        },
+        {
+            id: 43,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "نام خلیفه (ستون اول) را به یکی از کارهای مهم دوران خلافت او (ستون دوم) وصل کنید:",
+            leftTitle: "نام خلیفه",
+            rightTitle: "کار مهم خلافت",
+            leftItems: ["ابوبکر صدیق (رض)", "عمر فاروق (رض)", "عثمان ذوالنورین (رض)", "علی مرتضی (رض)"],
+            rightItems: ["تشکیل ناوگان دریایی و تکثیر نسخه قرآن", "جمع‌آوری قرآن به صورت کتاب پس از جنگ یمامه", "تداوم سیره عدالت‌محور و تعلیم دین و توحید در دوران پرچالش", "تقسیم قلمرو به ۲۳ ایالت و تأسیس پلیس و گمرک"],
+            correctMap: { 0: 1, 1: 3, 2: 0, 3: 2 },
+            answerSummary: "ابوبکر←جمع‌آوری قرآن | عمر←۲۳ ایالت و پلیس | عثمان←ناوگان دریایی و تکثیر قرآن | علی←عدالت و تعلیم دین"
+        },
+        {
+            id: 44,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "نام شخصیت (ستون اول) را به کنیه مشهور او در کتاب (ستون دوم) وصل کنید:",
+            leftTitle: "شخصیت",
+            rightTitle: "کنیه",
+            leftItems: ["عمر بن خطاب (رض)", "حسن بن علی (رض)", "علی بن ابی‌طالب (رض)"],
+            rightItems: ["ابومحمد", "ابوحفص", "ابوالحسن / ابوتراب"],
+            correctMap: { 0: 1, 1: 0, 2: 2 },
+            answerSummary: "عمر←ابوحفص | حسن←ابومحمد | علی←ابوالحسن/ابوتراب"
+        },
+        {
+            id: 45,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "اقدام یا ویژگی شاخص (ستون اول) را به شخصیت مربوطه (ستون دوم) وصل کنید:",
+            leftTitle: "اقدام / ویژگی",
+            rightTitle: "شخصیت",
+            leftItems: ["خرید چاه رومه به مبلغ ۲۰ هزار درهم", "پیشنهاد هجرت به عنوان مبدأ تاریخ اسلامی", "سه بار انفاق دارایی و ۲۵ حج پیاده"],
+            rightItems: ["امیرالمؤمنین علی (رض)", "امیرالمؤمنین عثمان (رض)", "امیرالمؤمنین حسن مجتبی (رض)"],
+            correctMap: { 0: 1, 1: 0, 2: 2 },
+            answerSummary: "چاه رومه←عثمان | مبدأ تاریخ هجری←علی | انفاق و حج پیاده←حسن مجتبی"
+        },
+        {
+            id: 46,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "سال هجری رحلت یا شهادت (ستون اول) را به شخصیت مربوطه (ستون دوم) وصل کنید:",
+            leftTitle: "سال هجری",
+            rightTitle: "شخصیت",
+            leftItems: ["سال ۱۳ هجری", "سال ۲۳ هجری", "سال ۳۵ هجری", "سال ۵۰ هجری"],
+            rightItems: ["عمر فاروق (رض)", "حسن مجتبی (رض)", "ابوبکر صدیق (رض)", "عثمان ذوالنورین (رض)"],
+            correctMap: { 0: 2, 1: 0, 2: 3, 3: 1 },
+            answerSummary: "۱۳هـ←ابوبکر | ۲۳هـ←عمر | ۳۵هـ←عثمان | ۵۰هـ←حسن مجتبی"
+        },
+        {
+            id: 47,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "نسبت یا پیوند با رسول خدا (ص) در ستون اول را به شخصیت مربوط در ستون دوم وصل کنید:",
+            leftTitle: "نسبت / پیوند",
+            rightTitle: "شخصیت",
+            leftItems: ["پدر ام‌المؤمنین عایشه (رض)", "پدر ام‌المؤمنین حفصه (رض)", "همسر رقیه و ام‌کلثوم (رض)", "نوه رسول خدا و شبیه‌ترین فرد به ایشان"],
+            rightItems: ["عمر بن خطاب (رض)", "حسن بن علی (رض)", "ابوبکر صدیق (رض)", "عثمان بن عفان (رض)"],
+            correctMap: { 0: 2, 1: 0, 2: 3, 3: 1 },
+            answerSummary: "پدر عایشه←ابوبکر | پدر حفصه←عمر | همسر رقیه و ام‌کلثوم←عثمان | نوه شبیه پیامبر←حسن مجتبی"
+        },
+        {
+            id: 48,
+            type: "match",
+            lesson: "درس ۴ و ۵",
+            q: "صحنه یا جایگاه تاریخی (ستون اول) را به رویداد مرتبط با آن (ستون دوم) وصل کنید:",
+            leftTitle: "صحنه / جایگاه",
+            rightTitle: "رویداد مرتبط",
+            leftItems: ["سفر هجرت از مکه به مدینه", "جنگ خندق", "مسجد نبوی"],
+            rightItems: ["از پای درآوردن ابن عبدود به دست علی (رض)", "همراهی و اعتماد ویژه پیامبر (ص) به ابوبکر (رض)", "توسعه و بازسازی گسترده با آهک و سنگ‌های منقش توسط عثمان (رض)"],
+            correctMap: { 0: 1, 1: 0, 2: 2 },
+            answerSummary: "هجرت←همراهی ابوبکر | خندق←ابن عبدود | مسجد نبوی←توسعه توسط عثمان"
+        },
+
+        // --- ۱۲ سوال صحیح / غلط خلاقانه از دروس ۴ و ۵ ---
+        { id: 49, type: "tf", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "در شش ماه اول خلافت، حضرت ابوبکر صدیق (رض) هر روز پیاده از خانه ساده خود به مدینه می‌آمد و امور دولتی را در صحن مسجد نبوی بدون دریافت حقوق انجام می‌داد.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 50, type: "tf", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "حضرت ابوبکر صدیق (رض) پیش از اسلام به دلیل نادانی، از نوشیدن شراب پرهیز نمی‌کرد و تنها پس از بعثت آن را ترک نمود.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 51, type: "tf", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "حضرت عمر بن خطاب (رض) در سال پنجم پیش از هجرت ایمان آورد و در زمان خلافتش از تشریفات دوری می‌کرد و در بازارها به حل اختلاف مردم می‌پرداخت.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 52, type: "tf", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "تعیین هجرت پیامبر (ص) به عنوان مبدأ تاریخ اسلامی در زمان خلافت حضرت عمر (رض) بدون مشورت و تنها با نظر فردی انجام شد.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 53, type: "tf", lesson: "درس ۴: خلفای راشدین (شیخین)", q: "همه خلفای راشدین جزو ده نفری بودند که رسول خدا (ص) مژده بهشتی بودن را به آنان داد.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 54, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "پس از وفات ام‌کلثوم، پیامبر (ص) فرمود اگر دختر دیگری داشتم نیز به ازدواج عثمان درمی‌آوردم؛ به همین دلیل به او ذوالنورین گفتند.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 55, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "در زمان خلافت حضرت ابوبکر صدیق (رض) مساحت زیادی به مسجد نبوی افزوده شد و با سنگ‌های منقش بازسازی گردید.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 56, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "حضرت علی (رض) در شش سالگی وارد خانه پیامبر (ص) شد و در همان روزهای آغازین بعثت با تمام وجود اسلام را پذیرفت.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 57, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین علی (رض) در جنگ‌ها به یارانش دستور می‌داد که فراریان و زخمی‌های دشمن را بکشند تا دیگران جرئت فرار نداشته باشند.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 58, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین حسن مجتبی (رض) در نیمه رمضان سال سوم هجری به دنیا آمد و هنگام وفات پیامبر (ص) هفت سال داشت.", options: ["صحیح است", "غلط است"], answer: 0 },
+        { id: 59, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "امیرالمؤمنین حسن مجتبی (رض) در باغ مدینه غلام را سرزنش کرد که چرا سهم نان خود را با سگش برابر قرار داده است.", options: ["صحیح است", "غلط است"], answer: 1 },
+        { id: 60, type: "tf", lesson: "درس ۵: خلفای راشدین (صهرین و حسن مجتبی)", q: "واژه «صهرین» در عنوان درس پنجم به حضرت عثمان بن عفان و حضرت علی بن ابی‌طالب (رضی الله عنهما) اشاره دارد.", options: ["صحیح است", "غلط است"], answer: 0 }
+    ];
+
+    let currentStudent = null;
+    let selectedQuestions = [];
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+    let isExamActive = false;
+
+    let draggedLeftIdx = null;
+    let pickedLeftIdx = null;
+
+    const QUESTION_TIME_LIMIT = 60;
+    let timeLeft = QUESTION_TIME_LIMIT;
+    let questionTimerInterval = null;
+
+    function saveExamProgress() {
+        if (!isExamActive || !currentStudent) return;
+        const state = {
+            student: currentStudent,
+            selectedQuestions: selectedQuestions,
+            userAnswers: userAnswers,
+            currentIndex: currentIndex
+        };
+        sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify(state));
+    }
+
+    function clearExamProgress() {
+        sessionStorage.removeItem(EXAM_SESSION_KEY);
+    }
+
+    function restoreExamProgress(code) {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        if (!raw) return false;
+
+        try {
+            const saved = JSON.parse(raw);
+            if (!saved || !saved.student || saved.student.code !== code) return false;
+            if (!Array.isArray(saved.selectedQuestions) || saved.selectedQuestions.length !== 20) return false;
+
+            currentStudent = saved.student;
+            selectedQuestions = saved.selectedQuestions;
+            userAnswers = Array.isArray(saved.userAnswers) && saved.userAnswers.length === 20
+                ? saved.userAnswers
+                : new Array(20).fill(null);
+            currentIndex = typeof saved.currentIndex === "number"
+                ? Math.min(Math.max(saved.currentIndex, 0), 19)
+                : 0;
+            isExamActive = true;
+
+            activateExamView();
+            renderQuestion(true);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function activateExamView() {
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            if (isExamActive) {
+                history.go(1);
+                alert('امکان بازگشت به صفحه قبل در حین آزمون وجود ندارد.');
+            }
+        };
+
+        document.getElementById('student-badge').textContent = `${currentStudent.name} (نوبت ${currentStudent.attempt} از ${MAX_ATTEMPTS})`;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+        if (isExamActive) {
+            saveExamProgress();
+            e.preventDefault();
+            e.returnValue = 'در صورت رفرش صفحه، پس از ورود مجدد به همین سوال بازمی‌گردید.';
+            return e.returnValue;
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (isExamActive) {
+            if (e.key === 'F5' || (e.ctrlKey && e.key.toLowerCase() === 'r') || (e.metaKey && e.key.toLowerCase() === 'r')) {
+                saveExamProgress();
+                e.preventDefault();
+                alert('امکان رفرش مستقیم صفحه غیرفعال است. در صورت رفرش، به همین سوال بازمی‌گردید.');
+            }
+        }
+    });
+
+    document.addEventListener('contextmenu', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    window.addEventListener('resize', () => {
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            drawMatchGlowLines();
+        }
+    });
+
+    function getRandomQuestions(bank, count) {
+        const shuffled = [...bank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function showLoginError(msg) {
+        const el = document.getElementById('login-error');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const code = normalizeDigits(document.getElementById('studentCode').value);
+        const errorEl = document.getElementById('login-error');
+        errorEl.style.display = 'none';
+
+        if (!authorizedStudents[code]) {
+            showLoginError("این کد دانش‌آموزی در لیست مجاز این آزمون ثبت نشده است. لطفاً کد صحیح را وارد کنید.");
+            return;
+        }
+
+        const pastAttempts = getStudentAttempts(code);
+        if (pastAttempts >= MAX_ATTEMPTS) {
+            showLoginError(`شما حداکثر ${MAX_ATTEMPTS} بار مجاز به شرکت در این آزمون بوده‌اید و هر دو فرصت شما استفاده شده است.`);
+            return;
+        }
+
+        if (restoreExamProgress(code)) {
+            return;
+        }
+
+        currentStudent = {
+            code: code,
+            name: authorizedStudents[code].name,
+            father: authorizedStudents[code].father,
+            attempt: pastAttempts + 1
+        };
+
+        selectedQuestions = getRandomQuestions(questionBank, 20);
+        userAnswers = new Array(20).fill(null);
+        currentIndex = 0;
+        isExamActive = true;
+
+        saveExamProgress();
+        activateExamView();
+        renderQuestion(true);
+    });
+
+    function startQuestionTimer() {
+        clearInterval(questionTimerInterval);
+        timeLeft = QUESTION_TIME_LIMIT;
+        updateTimerUI();
+
+        questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerUI();
+
+            if (timeLeft <= 0) {
+                clearInterval(questionTimerInterval);
+                handleQuestionTimeout();
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        const timerDisplay = document.getElementById('timer-display');
+        const timerBadge = document.getElementById('timer-badge');
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 10) {
+            timerBadge.classList.add('warning');
+        } else {
+            timerBadge.classList.remove('warning');
+        }
+    }
+
+    function handleQuestionTimeout() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            submitExam();
+        }
+    }
+
+    function getTypeLabel(type) {
+        if (type === "match") return "وصل کردنی (درگ و دراپ)";
+        if (type === "tf") return "صحیح / غلط";
+        return "چهارگزینه‌ای";
+    }
+
+    function ensureMatchMap(q) {
+        if (typeof userAnswers[currentIndex] !== "object" || userAnswers[currentIndex] === null) {
+            userAnswers[currentIndex] = {};
+        }
+        return userAnswers[currentIndex];
+    }
+
+    function isMatchAnswerCorrect(q, mapObj) {
+        if (!mapObj || typeof mapObj !== "object") return false;
+        const keys = Object.keys(q.correctMap);
+        if (Object.keys(mapObj).length !== keys.length) return false;
+        return keys.every(k => Number(mapObj[k]) === Number(q.correctMap[k]));
+    }
+
+    function formatUserMatchSummary(q, mapObj) {
+        if (!mapObj || Object.keys(mapObj).length === 0) return "بدون اتصال";
+        return Object.keys(mapObj)
+            .sort((a, b) => Number(a) - Number(b))
+            .map(lIdx => `${q.leftItems[lIdx]}←${q.rightItems[mapObj[lIdx]]}`)
+            .join(" | ");
+    }
+
+    function connectMatchPair(leftIdx, rightIdx) {
+        const q = selectedQuestions[currentIndex];
+        const mapObj = ensureMatchMap(q);
+
+        Object.keys(mapObj).forEach(existingLeft => {
+            if (Number(mapObj[existingLeft]) === Number(rightIdx) && Number(existingLeft) !== Number(leftIdx)) {
+                delete mapObj[existingLeft];
+            }
+        });
+
+        if (Number(mapObj[leftIdx]) === Number(rightIdx)) {
+            delete mapObj[leftIdx];
+        } else {
+            mapObj[leftIdx] = Number(rightIdx);
+        }
+
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(q);
+    }
+
+    document.getElementById('clear-match-btn').addEventListener('click', () => {
+        userAnswers[currentIndex] = {};
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(selectedQuestions[currentIndex]);
+    });
+
+    function renderMatchQuestion(q) {
+        const mapObj = ensureMatchMap(q);
+        const leftCol = document.getElementById('match-left-col');
+        const rightCol = document.getElementById('match-right-col');
+
+        leftCol.innerHTML = `<div class="match-col-header">${q.leftTitle || "ستون اول"}</div>`;
+        rightCol.innerHTML = `<div class="match-col-header">${q.rightTitle || "ستون دوم"}</div>`;
+
+        q.leftItems.forEach((text, lIdx) => {
+            const isConnected = Object.prototype.hasOwnProperty.call(mapObj, lIdx);
+            const isPicked = pickedLeftIdx === lIdx;
+            const node = document.createElement('div');
+            node.className = `match-node left-node ${isConnected ? "connected" : ""} ${isPicked ? "picked" : ""}`;
+            node.dataset.leftIdx = lIdx;
+            node.draggable = true;
+            node.innerHTML = `
+                <span>${text}</span>
+                <span class="port-dot" data-port="left-${lIdx}"></span>
+            `;
+
+            node.addEventListener('dragstart', (e) => {
+                draggedLeftIdx = lIdx;
+                pickedLeftIdx = lIdx;
+                e.dataTransfer.setData('text/plain', String(lIdx));
+            });
+
+            node.addEventListener('click', () => {
+                pickedLeftIdx = (pickedLeftIdx === lIdx) ? null : lIdx;
+                renderMatchQuestion(q);
+            });
+
+            leftCol.appendChild(node);
+        });
+
+        q.rightItems.forEach((text, rIdx) => {
+            const isConnected = Object.values(mapObj).map(Number).includes(rIdx);
+            const node = document.createElement('div');
+            node.className = `match-node right-node ${isConnected ? "connected" : ""}`;
+            node.dataset.rightIdx = rIdx;
+            node.innerHTML = `
+                <span class="port-dot" data-port="right-${rIdx}"></span>
+                <span>${text}</span>
+            `;
+
+            node.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                node.classList.add('drag-over');
+            });
+
+            node.addEventListener('dragleave', () => {
+                node.classList.remove('drag-over');
+            });
+
+            node.addEventListener('drop', (e) => {
+                e.preventDefault();
+                node.classList.remove('drag-over');
+                const fromData = e.dataTransfer.getData('text/plain');
+                const sourceLeft = draggedLeftIdx !== null ? draggedLeftIdx : (fromData !== "" ? Number(fromData) : pickedLeftIdx);
+                if (sourceLeft !== null && !Number.isNaN(sourceLeft)) {
+                    connectMatchPair(sourceLeft, rIdx);
+                }
+                draggedLeftIdx = null;
+            });
+
+            node.addEventListener('click', () => {
+                if (pickedLeftIdx !== null) {
+                    connectMatchPair(pickedLeftIdx, rIdx);
+                } else {
+                    Object.keys(mapObj).forEach(k => {
+                        if (Number(mapObj[k]) === Number(rIdx)) {
+                            delete mapObj[k];
+                        }
+                    });
+                    saveExamProgress();
+                    renderMatchQuestion(q);
+                }
+            });
+
+            rightCol.appendChild(node);
+        });
+
+        const totalPairs = q.leftItems.length;
+        const currentPairs = Object.keys(mapObj).length;
+        document.getElementById('match-counter').textContent = `اتصال‌ها: ${currentPairs} از ${totalPairs}`;
+
+        requestAnimationFrame(() => drawMatchGlowLines());
+    }
+
+    function drawMatchGlowLines() {
+        const q = selectedQuestions[currentIndex];
+        if (!q || q.type !== "match") return;
+
+        const svg = document.getElementById('match-svg');
+        const svgLayer = document.getElementById('match-svg-layer');
+        const board = document.getElementById('match-board');
+        if (!svg || !svgLayer || !board) return;
+
+        const layerRect = svgLayer.getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${Math.max(layerRect.width, 10)} ${Math.max(layerRect.height, 10)}`);
+        svg.innerHTML = "";
+
+        const mapObj = ensureMatchMap(q);
+        Object.keys(mapObj).forEach(lIdx => {
+            const rIdx = mapObj[lIdx];
+            const leftPort = board.querySelector(`[data-port="left-${lIdx}"]`);
+            const rightPort = board.querySelector(`[data-port="right-${rIdx}"]`);
+            if (!leftPort || !rightPort) return;
+
+            const lRect = leftPort.getBoundingClientRect();
+            const rRect = rightPort.getBoundingClientRect();
+
+            const x1 = lRect.left + lRect.width / 2 - layerRect.left;
+            const y1 = lRect.top + lRect.height / 2 - layerRect.top;
+            const x2 = rRect.left + rRect.width / 2 - layerRect.left;
+            const y2 = rRect.top + rRect.height / 2 - layerRect.top;
+
+            const midX = (x1 + x2) / 2;
+            const pathD = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathD);
+            path.setAttribute("class", "glow-line");
+            svg.appendChild(path);
+        });
+    }
+
+    function renderQuestion(resetTimer = false) {
+        const q = selectedQuestions[currentIndex];
+        const letters = ['الف', 'ب', 'ج', 'د'];
+        pickedLeftIdx = null;
+        draggedLeftIdx = null;
+
+        document.getElementById('question-counter').textContent = `سوال ${currentIndex + 1} از ۲۰`;
+        document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 20) * 100}%`;
+        document.getElementById('lesson-tag').textContent = q.lesson;
+        document.getElementById('type-tag').textContent = getTypeLabel(q.type);
+        document.getElementById('question-text').textContent = `${currentIndex + 1}- ${q.q}`;
+
+        const matchStage = document.getElementById('match-stage');
+        const tfContainer = document.getElementById('tf-container');
+        const optionsContainer = document.getElementById('options-container');
+
+        matchStage.classList.add('hidden');
+        tfContainer.classList.add('hidden');
+        optionsContainer.classList.add('hidden');
+        optionsContainer.innerHTML = '';
+        tfContainer.innerHTML = '';
+
+        if (q.type === "match") {
+            matchStage.classList.remove('hidden');
+            renderMatchQuestion(q);
+        } else if (q.type === "tf") {
+            tfContainer.classList.remove('hidden');
+            const cardsData = [
+                { idx: 0, text: "صحیح است", symbol: "✔", cls: "true-card" },
+                { idx: 1, text: "غلط است", symbol: "✖", cls: "false-card" }
+            ];
+            cardsData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `tf-card ${item.cls} ${userAnswers[currentIndex] === item.idx ? "selected" : ""}`;
+                card.innerHTML = `
+                    <div class="tf-icon">${item.symbol}</div>
+                    <div class="tf-label">${item.text}</div>
+                `;
+                card.onclick = () => {
+                    userAnswers[currentIndex] = item.idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                tfContainer.appendChild(card);
+            });
+        } else {
+            optionsContainer.classList.remove('hidden');
+            q.options.forEach((optText, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+                div.innerHTML = `
+                    <span class="option-circle">${letters[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                div.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                optionsContainer.appendChild(div);
+            });
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        if (currentIndex === 19) {
+            nextBtn.textContent = 'ثبت آزمون و مشاهده کارنامه ✔';
+            nextBtn.style.background = 'var(--success)';
+        } else {
+            nextBtn.textContent = 'ثبت پاسخ و سوال بعدی ⬅';
+            nextBtn.style.background = 'var(--primary)';
+        }
+
+        if (resetTimer) {
+            startQuestionTimer();
+        }
+    }
+
+    function hasUserAnsweredCurrent(q) {
+        const ans = userAnswers[currentIndex];
+        if (q.type === "match") {
+            return ans && typeof ans === "object" && Object.keys(ans).length === q.leftItems.length;
+        }
+        return ans !== null && ans !== undefined;
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        const q = selectedQuestions[currentIndex];
+        if (currentIndex < 19) {
+            if (!hasUserAnsweredCurrent(q)) {
+                if (!confirm('پاسخ این سوال کامل نیست! اگر به سوال بعدی بروید نمره این سوال صفر می‌شود. ادامه می‌دهید؟')) {
+                    return;
+                }
+            }
+            clearInterval(questionTimerInterval);
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            const msg = !hasUserAnsweredCurrent(q)
+                ? 'پاسخ سوال آخر کامل نیست (نمره آن صفر خواهد شد). آیا آزمون ثبت نهایی شود؟'
+                : 'آیا از ثبت نهایی آزمون و ارسال نتایج مطمئن هستید؟';
+
+            if (confirm(msg)) {
+                clearInterval(questionTimerInterval);
+                submitExam();
+            }
+        }
+    });
+
+    function submitExam() {
+        clearInterval(questionTimerInterval);
+        isExamActive = false;
+        clearExamProgress();
+
+        // ثبت مصرف ۱ فرصت از ۲ فرصت مجاز
+        const attemptsKey = getAttemptsKey(currentStudent.code);
+        const updatedAttempts = getStudentAttempts(currentStudent.code) + 1;
+        localStorage.setItem(attemptsKey, String(updatedAttempts));
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+        const summaryDetails = [];
+
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        selectedQuestions.forEach((q, idx) => {
+            const uAns = userAnswers[idx];
+            const itemDiv = document.createElement('div');
+            const qKind = getTypeLabel(q.type);
+
+            if (q.type === "match") {
+                const mapObj = (uAns && typeof uAns === "object") ? uAns : {};
+                const pairCount = Object.keys(mapObj).length;
+                if (pairCount === 0) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون اتصال / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (isMatchAnswerCorrect(q, mapObj)) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (نمره: ۰) | ✔ صحیح: ${q.answerSummary}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            } else {
+                if (uAns === null || uAns === undefined) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون پاسخ / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (uAns === q.answer) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ پاسخ شما: ${q.options[uAns]} (صحیح - نمره: ۱)</span>`;
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = `<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ پاسخ شما: ${q.options[uAns]} (نمره: ۰) | ✔ صحیح: ${q.options[q.answer]}</span>`;
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            }
+
+            reviewContainer.appendChild(itemDiv);
+        });
+
+        const finalScore = correctCount;
+        const percentage = Math.round((correctCount / 20) * 100);
+
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        document.getElementById('res-name').textContent = currentStudent.name;
+        document.getElementById('res-code').textContent = currentStudent.code;
+        document.getElementById('res-father').textContent = currentStudent.father;
+        document.getElementById('res-attempt').textContent = `نوبت ${updatedAttempts} از ${MAX_ATTEMPTS}`;
+
+        document.getElementById('final-score').textContent = finalScore;
+        document.getElementById('stat-correct').textContent = correctCount;
+        document.getElementById('stat-wrong').textContent = wrongCount;
+        document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+        sendResultsToSheet({
+            timestamp: new Date().toLocaleString('fa-IR'),
+            studentCode: currentStudent.code,
+            attemptNumber: updatedAttempts,
+            fullName: currentStudent.name,
+            fatherName: currentStudent.father,
+            score: finalScore,
+            percentage: percentage + "%",
+            correctCount: correctCount,
+            wrongCount: wrongCount,
+            unansweredCount: unansweredCount,
+            questionsSummary: summaryDetails.join(" | ")
+        });
+    }
+
+    function sendResultsToSheet(payload) {
+        const statusEl = document.getElementById('sync-status');
+
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '⚠ لینک گوگل اسکریپت تنظیم نشده است (نتایج فقط در صفحه نمایش داده شدند).';
+            return;
+        }
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            statusEl.className = 'sync-status sync-success';
+            statusEl.textContent = '✅ نتایج آزمون با موفقیت به گوگل شیت ارسال و ثبت شد.';
+        })
+        .catch(() => {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '❌ خطا در ارسال به گوگل شیت! لطفاً از کارنامه خود عکس بگیرید.';
+        });
+    }
+</script>
+
+</body>
+</html>
